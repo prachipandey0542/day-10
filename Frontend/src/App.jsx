@@ -22,7 +22,7 @@ const App = () => {
 
   // Fetche Notes
   const fetcheNotes = async () => {
-    const res = await axios.get("http://localhost:3000/notes");
+    const res = await axios.get("https://day-10notesapp.onrender.com/notes");
     setNotes(res.data.notes);
   };
 
@@ -33,7 +33,10 @@ const App = () => {
   // Create Notes
   const createNotes = async (e) => {
     e.preventDefault();
-    await axios.post("http://localhost:3000/notes", { title, desc });
+    await axios.post("https://day-10notesapp.onrender.com/notes", {
+      title,
+      desc,
+    });
     setTitle("");
     setDesc("");
     fetcheNotes();
@@ -43,7 +46,7 @@ const App = () => {
   const updateNotes = async (e) => {
     e.preventDefault();
     await axios.put(
-      "http://localhost:3000/notes/" + editId,
+      "https://day-10notesapp.onrender.com/notes/" + editId,
       { title, desc },
       { new: true },
     );
@@ -55,7 +58,7 @@ const App = () => {
 
   // Delete Notes
   const deleteNotes = async (noteId) => {
-    await axios.delete("http://localhost:3000/notes/" + noteId);
+    await axios.delete("https://day-10notesapp.onrender.com/notes/" + noteId);
     fetcheNotes();
   };
 
